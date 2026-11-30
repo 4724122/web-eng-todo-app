@@ -1,0 +1,6 @@
+{
+  "name": "Web Engineering TODO",
+  "image": "mcr.microsoft.com/devcontainers/typescript-node:24",
+  "postCreateCommand": "corepack enable",
+  "forwardPorts": [3000]
+}
