@@ -1,0 +1,9 @@
+body { margin: 0; color: #25343a; background: #f4f6f7;
+  font-family: system-ui, sans-serif; line-height: 1.7; }
+header, main { max-width: 760px; margin: auto; padding: 24px; }
+header { border-bottom: 2px solid #139fb1; }
+nav { display: flex; gap: 24px; }
+a { color: #007c91; }
+input, button { font: inherit; padding: 8px 12px; margin: 4px; }
+button { cursor: pointer; }
+li { padding: 12px 0; }
