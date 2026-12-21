@@ -1,17 +1,34 @@
 "use client";
 
 import { useState } from "react";
+import TodosPage from "../page";
+import { workAsyncStorageInstance } from "next/dist/server/app-render/work-async-storage-instance";
 
-export function AddTodoForm() {
+type AddTodoFormProps = { onAdd: (title: string) => Promise<void> };
+
+export function AddTodoForm({ onAdd }: AddTodoFormProps) {
     const [title, setTitle] = useState<string>("");
+    const [error, setError] = useState<string>("");
     console.log("clientで実行");
     return (
-        <section>
+        <form onSubmit={async (event) => {
+            event.preventDefault();
+            setError("");
+            try {
+                await onAdd(title);
+                setTitle("");
+                // TODO: titleをonAddへ渡し、完了を待つ
+                // TODO: 成功したら入力を空にする
+            } catch {
+                setError("追加できなかった");
+            }
+        }}>
             <label>新しいTODO
-                <input value={title} onChange={(event) => setTitle(event.target.value)} />
+                <input value={title} disabled
+                  onChange={(event) => setTitle(event.target.value)} />
             </label>
-            <p>入力中:{title}</p>
-            <p>今回は入力の確認まで。追加・保存は第15回で行う。</p>
-        </section>
+            <button type="submit">追加</button>
+            {error && <p>{error}</p>
+  }</form>
     );
 }
