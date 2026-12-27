@@ -24,11 +24,11 @@ export function AddTodoForm({ onAdd }: AddTodoFormProps) {
             }
         }}>
             <label>新しいTODO
-                <input value={title} disabled
+                <input value={title} required
                   onChange={(event) => setTitle(event.target.value)} />
             </label>
             <button type="submit">追加</button>
-            {error && <p>{error}</p>
-  }</form>
+            {error && <p>{error}</p>}
+        </form>
     );
 }
